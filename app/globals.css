@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Gallery ground: near-white, faintly warm so garment whites still read as
+   white against it. The room is neutral; the clothes carry the colour. */
+:root {
+  --background: #ebe8e4;
+  --foreground: #14161a;
+  --ink: #14161a;
+  --rail: #e3dfda;
+  --accent: #1258e8;
+  --accent-soft: #6ea8ff;
+  --pop: #f2f24b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-rail: var(--rail);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-pop: var(--pop);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  /* Kill horizontal jitter from the oversized wordmark bleeding past the frame. */
+  overflow-x: hidden;
+}
+
+/* Every animated surface gets promoted once, here, rather than ad-hoc in
+   components — avoids a pile of stacking contexts the compositor has to sort. */
+.gpu {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
